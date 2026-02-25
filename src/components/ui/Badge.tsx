@@ -1,7 +1,7 @@
 import { cn } from '../../lib/utils';
 import { type HTMLAttributes, forwardRef } from 'react';
 
-export type BadgeVariant = 'default' | 'not-started' | 'in-progress' | 'shipped' | 'success' | 'warning';
+export type BadgeVariant = 'default' | 'secondary' | 'not-started' | 'in-progress' | 'shipped' | 'success' | 'warning';
 
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   variant?: BadgeVariant;
@@ -20,6 +20,9 @@ const Badge = forwardRef<HTMLSpanElement, BadgeProps>(
           // Variant styles - muted styling
           variant === 'default' && [
             'bg-foreground/10 text-foreground',
+          ],
+          variant === 'secondary' && [
+            'bg-primary-100 text-primary',
           ],
           variant === 'not-started' && [
             'bg-foreground/10 text-foreground/70',
